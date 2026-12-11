@@ -1,0 +1,534 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>フリマ利益管理帳</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="フリマ利益管理帳の公式ランディングページ。メルカリ・楽天ラクマ・Yahoo!フリマの販売を、手数料や送料を引いた残った利益で管理するiPhoneアプリの紹介ページ。利益の計算例、機能カード、取り込み方法、値下げ交渉チェックの操作イメージ、確定申告パックの料金、プライバシー、注意事項を1ページに載せている。パステルの多色グラデーションを使った明るいデザイン。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=Outfit:wght@600;700&display=swap">
+<style>
+/* Layout: pastel multicolor hero, then white cards on a cool grey ground, one inverted ink band for privacy. Money figures use Outfit numerals; headings use a rounded Japanese face. */
+:root{
+  --bg:#F2F7FB; --surface:#FFFFFF; --ink:#12263A; --ink-2:#4A5D70; --line:#DCE6EE;
+  --mint:#18C08F; --mint-soft:#D6F4E8; --mint-ink:#065F44;
+  --sky:#3AA0F2; --sky-soft:#DAEDFD; --sky-ink:#0B5CA8;
+  --sun:#FFBE2E; --sun-soft:#FFEFC7; --sun-ink:#6F4A00;
+  --coral:#F26B63; --coral-soft:#FFE0DD; --coral-ink:#9A241E;
+  --grape:#8F7BF2; --grape-soft:#E7E1FF; --grape-ink:#4631AD;
+  --profit:#067A58; --loss:#C92F29;
+  --shadow:0 18px 40px -22px rgba(18,38,58,.35);
+  --inv-bg:#12263A; --inv-card:#1C3852; --inv-fg:#EEF5FA; --inv-fg2:#A9BDCE; --inv-accent:#5EE6B8;
+  --display:'Zen Maru Gothic','Hiragino Maru Gothic ProN','Noto Sans JP',sans-serif;
+  --body:'Noto Sans JP','Hiragino Sans','Yu Gothic UI',system-ui,sans-serif;
+  --numeric:'Outfit','Noto Sans JP',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B1722; --surface:#13283A; --ink:#EAF2F8; --ink-2:#A2B6C7; --line:#26405A;
+    --mint:#34D6A3; --mint-soft:#0F3C33; --mint-ink:#8CF0CC;
+    --sky:#5DB5FF; --sky-soft:#10354F; --sky-ink:#A2D3FF;
+    --sun:#FFC850; --sun-soft:#3E3213; --sun-ink:#FFDC86;
+    --coral:#FF8A82; --coral-soft:#4A2024; --coral-ink:#FFB4AE;
+    --grape:#A996FF; --grape-soft:#2B2556; --grape-ink:#CFC3FF;
+    --profit:#4BE3B0; --loss:#FF8F88;
+    --shadow:0 18px 40px -22px rgba(0,0,0,.7);
+    --inv-bg:#07111A; --inv-card:#102233; --inv-fg:#EAF2F8; --inv-fg2:#9FB3C5; --inv-accent:#5EE6B8;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0B1722; --surface:#13283A; --ink:#EAF2F8; --ink-2:#A2B6C7; --line:#26405A;
+  --mint:#34D6A3; --mint-soft:#0F3C33; --mint-ink:#8CF0CC;
+  --sky:#5DB5FF; --sky-soft:#10354F; --sky-ink:#A2D3FF;
+  --sun:#FFC850; --sun-soft:#3E3213; --sun-ink:#FFDC86;
+  --coral:#FF8A82; --coral-soft:#4A2024; --coral-ink:#FFB4AE;
+  --grape:#A996FF; --grape-soft:#2B2556; --grape-ink:#CFC3FF;
+  --profit:#4BE3B0; --loss:#FF8F88;
+  --shadow:0 18px 40px -22px rgba(0,0,0,.7);
+  --inv-bg:#07111A; --inv-card:#102233; --inv-fg:#EAF2F8; --inv-fg2:#9FB3C5; --inv-accent:#5EE6B8;
+  color-scheme:dark;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.85;-webkit-text-size-adjust:100%}
+h1,h2,h3,p,ul,dl,dd{margin:0}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.35}
+ul{padding:0;list-style:none}
+a{color:inherit}
+.num{font-family:var(--numeric);font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.wrap{max-width:1040px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.band{padding-block:60px}
+.kicker{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.14em;color:var(--sky-ink);background:var(--sky-soft);padding:.2em .9em;border-radius:999px}
+h2{font-size:clamp(1.55rem,5.4vw,2.3rem);font-weight:900;margin:14px 0 12px}
+.lead{color:var(--ink-2);max-width:42em;margin-bottom:32px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px;min-width:0}
+.tag{display:inline-block;font-size:.76rem;font-weight:700;letter-spacing:.08em;padding:.15em .8em;border-radius:999px}
+.t-mint{background:var(--mint-soft);color:var(--mint-ink)}
+.t-sky{background:var(--sky-soft);color:var(--sky-ink)}
+.t-sun{background:var(--sun-soft);color:var(--sun-ink)}
+.t-coral{background:var(--coral-soft);color:var(--coral-ink)}
+.t-grape{background:var(--grape-soft);color:var(--grape-ink)}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px;border-radius:6px}
+
+/* Hero */
+.hero{
+  margin-top:calc(-1 * env(safe-area-inset-top,0px));
+  padding-top:calc(env(safe-area-inset-top,0px) + 26px);
+  padding-bottom:64px;overflow-x:clip;
+  background:
+    radial-gradient(60% 50% at 8% 6%,var(--sun-soft) 0,transparent 70%),
+    radial-gradient(52% 48% at 96% 14%,var(--sky-soft) 0,transparent 70%),
+    radial-gradient(60% 50% at 64% 104%,var(--mint-soft) 0,transparent 70%),
+    radial-gradient(40% 36% at 0% 92%,var(--coral-soft) 0,transparent 72%),
+    var(--bg);
+}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--display);font-weight:700;font-size:1.05rem}
+.logo{width:36px;height:36px;border-radius:50%;background:conic-gradient(var(--mint),var(--sky),var(--grape),var(--coral),var(--sun),var(--mint));position:relative;flex:none}
+.logo::after{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--bg)}
+.hero-grid{display:grid;gap:40px;margin-top:38px}
+.hero-grid>*{min-width:0}
+.hero h1{font-size:clamp(2rem,7.6vw,3.7rem);font-weight:900;line-height:1.3;letter-spacing:.01em}
+.hero h1 .nb{display:inline-block}
+.hero h1 mark{color:inherit;background:linear-gradient(transparent 62%,var(--sun) 62%,var(--sun) 92%,transparent 92%);padding:0 .05em}
+.hero-sub{margin-top:20px;color:var(--ink-2);max-width:34em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:.25em .95em;font-size:.88rem;font-weight:500}
+.chip.more{background:transparent;border-style:dashed;color:var(--ink-2)}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:28px}
+.store{display:inline-flex;align-items:center;gap:12px;background:var(--ink);color:var(--bg);padding:13px 20px;border-radius:16px;font-weight:700;cursor:default}
+.store small{background:var(--sun);color:#3B2800;border-radius:999px;padding:.1em .8em;font-size:.78rem;font-weight:700}
+.cta-note{font-size:.86rem;color:var(--ink-2)}
+.glance-wrap{position:relative}
+.glance-wrap::before{content:"";position:absolute;inset:20px -10px -16px 16px;border-radius:32px;background:linear-gradient(135deg,var(--mint),var(--sky) 55%,var(--sun));opacity:.4;transform:rotate(3deg)}
+.glance{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:30px;padding:26px;box-shadow:var(--shadow)}
+.glance-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.glance-label{font-weight:700;color:var(--ink-2)}
+.glance-value{font-size:clamp(2.8rem,11vw,4rem);font-weight:700;line-height:1.15;color:var(--profit);margin-top:6px}
+.glance-sub{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.stat{border-radius:18px;padding:14px 16px;min-width:0}
+.stat span{display:block;font-size:.8rem;font-weight:500;opacity:.85}
+.stat b{font-family:var(--numeric);font-size:1.45rem;font-weight:700;font-variant-numeric:tabular-nums}
+.s-sky{background:var(--sky-soft);color:var(--sky-ink)}
+.s-sun{background:var(--sun-soft);color:var(--sun-ink)}
+.glance-note{margin-top:14px;font-size:.8rem;color:var(--ink-2)}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+
+/* Calc example */
+.calc-grid{display:grid;gap:22px}
+.calc-grid>*{min-width:0}
+.calc{display:grid;gap:4px}
+.calc li{display:grid;grid-template-columns:2rem 1fr auto;align-items:baseline;gap:8px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.calc .op{font-family:var(--numeric);font-weight:700;color:var(--ink-2);text-align:center}
+.calc .amt{font-family:var(--numeric);font-weight:600;font-size:1.2rem;font-variant-numeric:tabular-nums}
+.calc li.total{border-bottom:0;margin-top:8px;padding:14px 16px;border-radius:16px;background:var(--mint-soft);color:var(--mint-ink);font-weight:700}
+.calc li.total .amt{font-size:1.75rem;color:var(--profit)}
+.bar{display:flex;gap:3px;height:20px;border-radius:999px;overflow:hidden;margin:6px 0 16px}
+.bar span{display:block;min-width:6px}
+.b-fee{background:var(--sun)}.b-ship{background:var(--sky)}.b-cost{background:var(--grape)}.b-profit{background:var(--mint)}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;font-size:.9rem}
+.legend li{display:flex;align-items:center;gap:8px;min-width:0}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
+.sign-demo{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.sign{border-radius:14px;padding:.45em 1em;font-weight:700;font-size:.92rem}
+.sign.pos{background:var(--mint-soft);color:var(--profit)}
+.sign.neg{background:var(--coral-soft);color:var(--loss)}
+.fine{font-size:.84rem;color:var(--ink-2);margin-top:14px}
+
+/* Features */
+.features{display:grid;gap:16px}
+.feature h3{font-size:1.12rem;font-weight:700;margin:12px 0 8px}
+.feature p{font-size:.95rem;color:var(--ink-2)}
+.feature{transition:transform .25s ease,box-shadow .25s ease}
+.feature:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+
+/* Import */
+.methods{display:grid;gap:16px}
+.method h3{font-size:1.08rem;font-weight:700;margin:12px 0 6px}
+.method p{font-size:.94rem;color:var(--ink-2)}
+.flow{display:grid;gap:12px;margin-top:22px}
+.flow li{display:grid;grid-template-columns:2.4rem 1fr;gap:12px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px}
+.flow .n{width:2.4rem;height:2.4rem;border-radius:50%;display:grid;place-items:center;font-family:var(--numeric);font-weight:700;color:#10243A}
+.flow li:nth-child(1) .n{background:var(--sun)}
+.flow li:nth-child(2) .n{background:var(--sky)}
+.flow li:nth-child(3) .n{background:var(--mint)}
+.flow b{display:block;font-family:var(--display)}
+.flow span{font-size:.92rem;color:var(--ink-2)}
+
+/* Simulation */
+.sim-grid{display:grid;gap:18px}
+.sim-grid>*{min-width:0}
+.sim h3{font-size:1.2rem;font-weight:700;margin:12px 0 8px}
+.sim p{color:var(--ink-2);font-size:.95rem}
+.demo{background:linear-gradient(160deg,var(--sky-soft),var(--mint-soft));border:1px solid var(--line);border-radius:22px;padding:22px;min-width:0}
+.demo-label{font-size:.85rem;font-weight:700;color:var(--sky-ink)}
+.offer-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:14px}
+.offer-row label{font-weight:700}
+.offer-row output{font-size:2rem;font-weight:700}
+#offer{width:100%;margin:10px 0 8px;accent-color:var(--sky);height:32px}
+.demo-rows{background:var(--surface);border-radius:16px;padding:6px 16px;margin-top:6px}
+.demo-rows li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:.95rem}
+.demo-rows li:last-child{border-bottom:0;font-weight:700}
+.demo-rows .num{font-weight:600}
+#verdict{margin-top:14px;border-radius:14px;padding:.7em 1em;font-weight:700;background:var(--mint-soft);color:var(--profit)}
+#verdict.neg{background:var(--coral-soft);color:var(--loss)}
+#profit.neg{color:var(--loss)}
+#profit.pos{color:var(--profit)}
+
+/* Pricing */
+.plans{display:grid;gap:18px}
+.plans>*{min-width:0}
+.plan h3{font-size:1.3rem;font-weight:900;margin:12px 0 4px}
+.plan .price{font-family:var(--numeric);font-weight:700;font-size:2.2rem;line-height:1.3;font-variant-numeric:tabular-nums}
+.plan .price small{font-family:var(--body);font-size:.9rem;font-weight:500;color:var(--ink-2)}
+.plan.paid{background:linear-gradient(160deg,var(--sun-soft),var(--surface) 70%);border-color:var(--sun)}
+.ticks{display:grid;gap:8px;margin-top:16px;font-size:.95rem}
+.ticks li{position:relative;padding-left:1.7em}
+.ticks li::before{content:"";position:absolute;left:0;top:.62em;width:.9em;height:.9em;border-radius:50%;background:var(--mint)}
+.paid .ticks li::before{background:var(--sun)}
+.trial{margin-top:20px;border:1px dashed var(--sun);border-radius:18px;padding:16px;background:var(--surface);font-size:.93rem}
+.trial b{font-family:var(--display)}
+.yearly{margin-top:4px;font-size:.88rem;color:var(--ink-2)}
+
+/* Privacy */
+.inv{background:var(--inv-bg);color:var(--inv-fg)}
+.inv .kicker{background:var(--inv-card);color:var(--inv-accent)}
+.inv .lead{color:var(--inv-fg2)}
+.tiles{display:grid;gap:14px}
+.tile{background:var(--inv-card);border-radius:20px;padding:20px}
+.tile h3{font-size:1.05rem;font-weight:700;color:var(--inv-accent);margin-bottom:6px}
+.tile p{font-size:.93rem;color:var(--inv-fg2)}
+.inv .fine{color:var(--inv-fg2)}
+
+/* Migration */
+.migrate{display:grid;gap:18px;align-items:center;background:linear-gradient(135deg,var(--grape-soft),var(--sky-soft) 60%,var(--mint-soft));border:1px solid var(--line);border-radius:28px;padding:28px}
+.migrate>*{min-width:0}
+.migrate h2{margin-top:12px}
+.pair{display:flex;flex-wrap:wrap;gap:10px}
+.pair span{background:var(--surface);border-radius:16px;padding:.7em 1.1em;font-weight:700}
+
+/* Notes */
+.notes{display:grid;gap:12px;font-size:.93rem}
+.notes li{position:relative;padding-left:1.4em;color:var(--ink-2)}
+.notes li::before{content:"";position:absolute;left:0;top:.7em;width:.55em;height:.55em;border-radius:50%;background:var(--coral)}
+.notes b{color:var(--ink)}
+
+/* Footer */
+footer{padding-block:40px calc(32px + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1px solid var(--line)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px}
+.foot nav{display:flex;flex-wrap:wrap;gap:12px 24px}
+.foot nav a{font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--sky)}
+.copy{margin-top:20px;font-size:.8rem;color:var(--ink-2)}
+
+@media (min-width:640px){
+  .features{grid-template-columns:1fr 1fr}
+  .features .feature:first-child{grid-column:1/-1}
+  .methods{grid-template-columns:1fr 1fr}
+  .plans{grid-template-columns:1fr 1fr}
+  .tiles{grid-template-columns:1fr 1fr}
+  .flow{grid-template-columns:repeat(3,1fr)}
+}
+@media (min-width:860px){
+  .hero-grid{grid-template-columns:1.15fr .85fr;align-items:center}
+  .calc-grid{grid-template-columns:1.1fr .9fr;align-items:start}
+  .sim-grid{grid-template-columns:1fr 1fr}
+  .migrate{grid-template-columns:1.3fr .7fr;padding:40px}
+}
+@media (min-width:980px){
+  .features{grid-template-columns:repeat(3,1fr)}
+  .features .feature:first-child{grid-column:auto}
+  .methods{grid-template-columns:repeat(4,1fr)}
+  .tiles{grid-template-columns:repeat(4,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+}
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><span class="logo" aria-hidden="true"></span>フリマ利益管理帳</div>
+    <div class="hero-grid">
+      <div>
+        <h1><span class="nb">売れた金額じゃなく、</span><span class="nb">残った<mark>利益</mark>で</span><span class="nb">管理する</span></h1>
+        <p class="hero-sub">販売価格から手数料・送料・梱包代・仕入れ値を引いた「本当に残った利益」を、取引ごとに記録して集計するiPhoneアプリです。</p>
+        <ul class="chips" aria-label="対応販路">
+          <li class="chip">メルカリ</li>
+          <li class="chip">楽天ラクマ</li>
+          <li class="chip">Yahoo!フリマ</li>
+          <li class="chip more">＋その他販路も手数料率を自分で設定</li>
+        </ul>
+        <div class="cta-row">
+          <span class="store" role="img" aria-label="App Store 近日公開">App Store <small>近日公開</small></span>
+          <span class="cta-note">公開までしばらくお待ちください。</span>
+        </div>
+        <ul class="badges">
+          <li class="tag t-mint">広告なし</li>
+          <li class="tag t-sky">アカウント登録不要</li>
+          <li class="tag t-sun">データはiPhoneの中だけ</li>
+          <li class="tag t-grape">在庫100件まで無料</li>
+        </ul>
+      </div>
+      <div class="glance-wrap">
+        <div class="glance">
+          <div class="glance-top">
+            <span class="glance-label">今月の利益</span>
+            <span class="tag t-sky">ホームの表示例</span>
+          </div>
+          <div class="glance-value num">¥18,240</div>
+          <div class="glance-sub">
+            <div class="stat s-sky"><span>売上</span><b>¥52,300</b></div>
+            <div class="stat s-sun"><span>売れた件数</span><b>14件</b></div>
+          </div>
+          <p class="glance-note">売上ではなく、経費まで引いたあとに手元に残った金額を中心に見られます。数字は表示例です。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="band" id="calc">
+  <div class="wrap">
+    <span class="kicker">利益計算の例</span>
+    <h2>1件ごとに、残った利益がすぐ分かる</h2>
+    <p class="lead">売れた時点の手数料と送料を取引ごとに保存します。あとから設定を変えても、過去の利益の数字は動きません。</p>
+    <div class="calc-grid">
+      <div class="card">
+        <span class="tag t-mint">1件の計算例</span>
+        <ul class="calc" style="margin-top:12px">
+          <li><span class="op"></span><span>販売価格</span><span class="amt">¥2,980</span></li>
+          <li><span class="op">−</span><span>手数料</span><span class="amt">¥298</span></li>
+          <li><span class="op">−</span><span>送料</span><span class="amt">¥210</span></li>
+          <li><span class="op">−</span><span>仕入れ値</span><span class="amt">¥650</span></li>
+          <li class="total"><span class="op">＝</span><span>利益</span><span class="amt">¥1,822</span></li>
+        </ul>
+        <p class="fine">計算例です。梱包代を入力した場合は、利益からさらに差し引かれます。</p>
+      </div>
+      <div class="card">
+        <span class="tag t-sun">販売価格の内訳</span>
+        <div class="bar" role="img" aria-label="販売価格 2,980円の内訳。手数料298円、送料210円、仕入れ値650円、利益1,822円" style="margin-top:14px">
+          <span class="b-fee" style="flex:298"></span>
+          <span class="b-ship" style="flex:210"></span>
+          <span class="b-cost" style="flex:650"></span>
+          <span class="b-profit" style="flex:1822"></span>
+        </div>
+        <ul class="legend">
+          <li><span class="dot b-fee"></span>手数料</li>
+          <li><span class="dot b-ship"></span>送料</li>
+          <li><span class="dot b-cost"></span>仕入れ値</li>
+          <li><span class="dot b-profit"></span>利益</li>
+        </ul>
+        <div class="sign-demo">
+          <span class="sign pos">黒字は緑色と「＋」</span>
+          <span class="sign neg">赤字は赤色と「−」</span>
+        </div>
+        <p class="fine">赤字の取引は、色と符号の両方でひと目で分かります。利益率もあわせて表示します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="features" style="padding-top:0">
+  <div class="wrap">
+    <span class="kicker">主な機能</span>
+    <h2>毎日の記録に必要なものを、ひと通り</h2>
+    <p class="lead">日常の管理は、すべて無料で使えます。</p>
+    <ul class="features">
+      <li class="card feature"><span class="tag t-mint">利益計算</span><h3>残った利益と利益率を表示</h3><p>販売価格から手数料・送料・梱包代・仕入れ値を引いた「本当に残った利益」と利益率を表示します。売れた時点で確定した手数料・送料を取引ごとに保存するので、後から設定を変えても過去の利益は動きません。</p></li>
+      <li class="card feature"><span class="tag t-coral">対応販路</span><h3>3つの販路に対応</h3><p>メルカリ・楽天ラクマ・Yahoo!フリマに対応。そのほかの販路も、手数料率を自分で設定して使えます。</p></li>
+      <li class="card feature"><span class="tag t-sun">在庫管理</span><h3>出品中・売れたを切り替え</h3><p>販路や期間での絞り込み、出品からの日数表示ができます。60日・90日売れていない在庫は知らせます。</p></li>
+      <li class="card feature"><span class="tag t-sky">ホーム</span><h3>今月の数字を、ひと目で</h3><p>今月の利益・売上・売れた件数、月ごとの推移グラフ、販路別の内訳を確認できます。</p></li>
+      <li class="card feature"><span class="tag t-grape">経費の記録</span><h3>共通経費も月の利益に反映</h3><p>梱包材や振込手数料などの共通経費を記録し、月の利益から差し引いて集計します。</p></li>
+      <li class="card feature"><span class="tag t-mint">商品マスタ</span><h3>よく売る商品をテンプレ登録</h3><p>よく売る商品をテンプレとして登録しておけば、毎回の入力を省けます。</p></li>
+      <li class="card feature"><span class="tag t-sky">バックアップ</span><h3>書き出し・復元・自動バックアップ</h3><p>ファイルへの書き出しと復元に対応。自動バックアップは直近7世代を保持し、控えはあなた自身のiCloudに保存されます。</p></li>
+      <li class="card feature"><span class="tag t-sun">パスコードロック</span><h3>4桁のパスコードとFace ID</h3><p>4桁のパスコードとFace IDでロックできます。</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="import" style="padding-top:0">
+  <div class="wrap">
+    <span class="kicker">取り込み</span>
+    <h2>入力の手間は、取り込みで減らす</h2>
+    <p class="lead">商品ページの共有、スクリーンショット、リンク、CSV。やりやすい方法で登録できます。</p>
+    <ul class="methods">
+      <li class="card method"><span class="tag t-sun">共有</span><h3>商品ページを共有するだけ</h3><p>商品ページを共有すると、商品名・価格・写真を取り込んで登録します。</p></li>
+      <li class="card method"><span class="tag t-mint">スクリーンショット</span><h3>売れた商品を一括で</h3><p>売れた商品の一覧スクリーンショットから、端末内の文字読み取りで一括取り込み。画像は外部に送信されません。</p></li>
+      <li class="card method"><span class="tag t-sky">リンク</span><h3>リンクを貼り付けて登録</h3><p>商品ページのリンクを貼り付けて、1件ずつ登録できます。</p></li>
+      <li class="card method"><span class="tag t-grape">CSV</span><h3>CSVで一括取り込み</h3><p>手元のデータがCSVなら、まとめて取り込めます。</p></li>
+    </ul>
+    <ol class="flow" style="margin-top:22px;padding:0;list-style:none">
+      <li><span class="n">1</span><div><b>取り込む</b><span>共有・スクショ・リンク・CSVのいずれか</span></div></li>
+      <li><span class="n">2</span><div><b>確認画面で確認</b><span>取り込み内容は必ず確認してから保存</span></div></li>
+      <li><span class="n">3</span><div><b>保存</b><span>二重取り込みは自動でお知らせ</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="simulate" style="padding-top:0">
+  <div class="wrap">
+    <span class="kicker">試算と値下げ交渉チェック</span>
+    <h2>売る前にも、値下げ交渉の最中にも</h2>
+    <p class="lead">価格の決め方と、値下げに応じるかどうかの判断を、利益の数字で確かめられます。</p>
+    <div class="sim-grid">
+      <div class="grid" style="display:grid;gap:18px">
+        <div class="card sim">
+          <span class="tag t-sky">試算</span>
+          <h3>販路ごとに残る利益を比較</h3>
+          <p>価格を入れると、販路ごとに残る利益を並べて比較できます。目標利益や目標利益率から、必要な販売価格を逆算することもできます。</p>
+        </div>
+        <div class="card sim">
+          <span class="tag t-coral">値下げ交渉チェック</span>
+          <h3>「あと少し下げて」に、その場で答える</h3>
+          <p>提示された金額でも利益が残るかを、その場で確認できます。</p>
+        </div>
+      </div>
+      <div class="demo" id="demo">
+        <div class="demo-label">値下げ交渉チェックの操作イメージ</div>
+        <p class="fine" style="margin-top:4px">この例：出品価格 ¥2,980／仕入れ値 ¥650／送料 ¥210／手数料10%</p>
+        <div class="offer-row">
+          <label for="offer">提示された金額</label>
+          <output id="offerVal" class="num" for="offer">¥2,500</output>
+        </div>
+        <input id="offer" type="range" min="800" max="2980" step="10" value="2500" aria-describedby="verdict">
+        <ul class="demo-rows">
+          <li><span>手数料</span><span class="num" id="fee">−¥250</span></li>
+          <li><span>送料</span><span class="num">−¥210</span></li>
+          <li><span>仕入れ値</span><span class="num">−¥650</span></li>
+          <li><span>残る利益</span><span class="num pos" id="profit">＋¥1,390</span></li>
+        </ul>
+        <div id="verdict" role="status" aria-live="polite">この金額でも利益が残ります</div>
+        <p class="fine">スライダーを動かして試せる、画面の説明用イメージです。実際のアプリでは、設定した手数料率と費用で計算します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="pricing" style="padding-top:0">
+  <div class="wrap">
+    <span class="kicker">確定申告パックと料金</span>
+    <h2>日常の管理は無料。申告の準備には有料パック</h2>
+    <p class="lead">記録・在庫・取り込み・試算・経費など日常の管理は無料です（出品中の在庫は100件まで）。確定申告の準備を助ける機能と、在庫・バックアップの便利機能を、有料の「確定申告パック」にまとめています。</p>
+    <div class="plans">
+      <div class="card plan">
+        <span class="tag t-mint">日常の管理</span>
+        <h3>無料</h3>
+        <div class="price">¥0</div>
+        <ul class="ticks">
+          <li>記録・在庫・取り込み・試算・経費がすべて無料</li>
+          <li>出品中の在庫は100件まで登録可能</li>
+          <li>手動バックアップと復元は無料</li>
+          <li>広告なし</li>
+        </ul>
+      </div>
+      <div class="card plan paid">
+        <span class="tag t-sun">確定申告パック</span>
+        <h3>申告の準備を助ける有料パック</h3>
+        <div class="price">¥360<small> ／月（税込）</small></div>
+        <div class="price" style="font-size:1.5rem">¥3,000<small> ／年（税込）</small></div>
+        <p class="yearly">初回1か月は無料トライアル</p>
+        <ul class="ticks">
+          <li>申告準備レポートPDFの書き出し</li>
+          <li>freee形式・マネーフォワード形式のCSV出力</li>
+          <li>経費の年次・カテゴリ別集計</li>
+          <li>販路別の詳細集計</li>
+          <li>月末の記録チェック</li>
+          <li>滞留在庫アラート（60日・90日）</li>
+          <li>自動バックアップ（iCloud控え・世代管理つき）</li>
+          <li>在庫の登録が無制限に</li>
+        </ul>
+      </div>
+    </div>
+    <div class="trial">
+      <b>トライアル中にできること</b><br>
+      自分の取引を最大5件まで選んで、会計ソフト形式のCSVを実際に出力できます。同じ取引の再出力は件数に数えません。PDFレポートはプレビューまでです。
+    </div>
+  </div>
+</section>
+
+<section class="band inv" id="privacy">
+  <div class="wrap">
+    <span class="kicker">プライバシー</span>
+    <h2>データは、あなたのiPhoneの中に</h2>
+    <p class="lead">取引データはiPhoneの中だけに保存します。運営サーバーへの送信はなく、アカウント登録も要りません。</p>
+    <ul class="tiles">
+      <li class="tile"><h3>iPhone内だけに保存</h3><p>取引データは端末の中だけ。運営サーバーへは送信しません。</p></li>
+      <li class="tile"><h3>アカウント登録不要</h3><p>メールアドレスやパスワードを作らずに、すぐ使い始められます。</p></li>
+      <li class="tile"><h3>広告・解析なし</h3><p>広告も解析の仕組みもなく、データ収集はゼロです。</p></li>
+      <li class="tile"><h3>スクショは端末内で読み取り</h3><p>文字読み取りは端末内で行い、画像は外部に送信しません。</p></li>
+    </ul>
+    <p class="fine" style="margin-top:20px">バックアップの控えは、あなた自身のiCloudに保存されます。パスコード（4桁）とFace IDでアプリにロックをかけることもできます。</p>
+  </div>
+</section>
+
+<section class="band" id="migrate">
+  <div class="wrap">
+    <div class="migrate">
+      <div>
+        <span class="kicker" style="background:var(--surface)">移行</span>
+        <h2>これまでの記録を、引き継げます</h2>
+        <p style="color:var(--ink-2)">他のフリマ管理アプリからの移行に対応しています。書き出したバックアップファイルと写真を取り込めるので、これまでの記録を持ち込めます。</p>
+      </div>
+      <div class="pair" aria-label="取り込めるもの">
+        <span>バックアップファイル</span>
+        <span>写真</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="notes" style="padding-top:0">
+  <div class="wrap">
+    <span class="kicker">ご利用にあたっての注意事項</span>
+    <h2>はじめに知っておいてほしいこと</h2>
+    <div class="card" style="margin-top:20px">
+      <ul class="notes">
+        <li><b>公式アプリではありません。</b>本アプリは、各フリマサービスの公式アプリではありません。自動連携の機能はなく、取引は取り込みまたは手入力で記録します。</li>
+        <li><b>所得税の対象になるかは、内容によって異なります。</b>生活用品の売却は、原則として所得税の対象になりません。申告が必要かどうかは、所得の種類や金額によって異なります。</li>
+        <li><b>確定申告パックは準備のための機能です。</b>記録の整理や書類・CSVの作成を通して、確定申告の準備を助けるものです。申告の代行や税務上の判断を行うものではありません。申告について迷う場合は、税務署や税理士などにご確認ください。</li>
+        <li><b>利益は入力内容にもとづく計算結果です。</b>手数料率・送料・仕入れ値などの入力内容によって数字が変わります。</li>
+        <li><b>商標について。</b>メルカリ、楽天ラクマ、Yahoo!フリマ、freee、マネーフォワード、iPhone、App Store、iCloud、Face IDなどの名称は、各社の商標または登録商標です。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="brand"><span class="logo" aria-hidden="true"></span>フリマ利益管理帳</div>
+      <nav aria-label="フッター">
+        <a href="https://fighterchicken350.github.io/furima-profit-web/privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>
+        <a href="https://fighterchicken350.github.io/furima-profit-web/support.html" target="_blank" rel="noopener">サポート</a>
+      </nav>
+    </div>
+    <p class="copy">© フリマ利益管理帳　App Storeでは近日公開予定です。</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var offer=document.getElementById('offer');
+  if(!offer)return;
+  var out=document.getElementById('offerVal');
+  var feeEl=document.getElementById('fee');
+  var profitEl=document.getElementById('profit');
+  var verdict=document.getElementById('verdict');
+  var yen=function(n){return '¥'+Math.abs(n).toLocaleString('ja-JP');};
+  function update(){
+    var p=parseInt(offer.value,10);
+    var fee=Math.floor(p*0.1);
+    var profit=p-fee-210-650;
+    out.textContent=yen(p);
+    feeEl.textContent='−'+yen(fee);
+    profitEl.textContent=(profit>=0?'＋':'−')+yen(profit);
+    profitEl.className='num '+(profit>=0?'pos':'neg');
+    verdict.className=profit>0?'':'neg';
+    verdict.textContent=profit>0?'この金額でも利益が残ります':(profit===0?'この金額では利益が残りません':'この金額では赤字になります');
+  }
+  offer.addEventListener('input',update);
+  update();
+})();
+</script>
+
+</body></html>
